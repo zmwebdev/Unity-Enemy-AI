@@ -5295,6 +5295,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1713362403811652473, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
   m_PrefabInstance: {fileID: 2878426043443916151}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1634569455 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4615855687673498026, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
+  m_PrefabInstance: {fileID: 2878426043443916151}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634569451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef6fa4c7c95d266489a28466ecc92337, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1634569459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5311,6 +5322,7 @@ MonoBehaviour:
   m_BlackboardVariableOverridesList:
   - rid: 641334536288338295
   - rid: 641334536288338296
+  - rid: 641334536288338820
   m_OriginalGraph: {fileID: -5137129008385413913, guid: f79ebc43555ca054e9e9162155032b18, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -5333,6 +5345,14 @@ MonoBehaviour:
           m_Value1: 13306659846449573710
         Name: Target
         m_Value: {fileID: 6700802826180313747}
+    - rid: 641334536288338820
+      type: {class: 'BlackboardVariable`1[[RangeDetector, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 8099281150794761248
+          m_Value1: 17351533797005781773
+        Name: New Range Detector
+        m_Value: {fileID: 1634569455}
 --- !u!1001 &1644068687
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6609,7 +6629,7 @@ PrefabInstance:
       objectReference: {fileID: 6700802826180313747}
     - target: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: m_detectionHeight
@@ -6621,11 +6641,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4615855687673498026, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4615855687673498026, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: detectionMask.m_Bits
-      value: 0
+      value: 64
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
