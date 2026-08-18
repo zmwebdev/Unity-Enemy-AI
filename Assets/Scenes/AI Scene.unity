@@ -5323,6 +5323,7 @@ MonoBehaviour:
   - rid: 641334536288338295
   - rid: 641334536288338296
   - rid: 641334536288338820
+  - rid: 641334554344554501
   m_OriginalGraph: {fileID: -5137129008385413913, guid: f79ebc43555ca054e9e9162155032b18, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -5353,6 +5354,25 @@ MonoBehaviour:
           m_Value1: 17351533797005781773
         Name: New Range Detector
         m_Value: {fileID: 1634569455}
+    - rid: 641334554344554501
+      type: {class: 'BlackboardVariable`1[[LineOfSightDetector, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10254119275554826445
+          m_Value1: 6145247716383928026
+        Name: New Line Of Sight Detector
+        m_Value: {fileID: 1634569462}
+--- !u!114 &1634569462 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
+  m_PrefabInstance: {fileID: 2878426043443916151}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634569451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b6fae7b6352c154097c35d503e42e12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1644068687
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6632,16 +6652,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
+      propertyPath: showDebugVisuals
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: m_detectionHeight
       value: 3.35
       objectReference: {fileID: 0}
     - target: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: m_playerLayerMask.m_Bits
-      value: 0
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 4615855687673498026, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4615855687673498026, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
+      propertyPath: detectionRadius
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 4615855687673498026, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
       propertyPath: detectionMask.m_Bits
