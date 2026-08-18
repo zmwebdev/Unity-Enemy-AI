@@ -495,6 +495,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6919837021182117514, guid: 3321d311e79c09b4a95a10d83248eb0b, type: 3}
   m_PrefabInstance: {fileID: 88330388}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &103317780 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6150453587134264652, guid: eecaddbf744edcd4da366523704a44cf, type: 3}
+  m_PrefabInstance: {fileID: 1584055632}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &112518906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1980,6 +1985,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 2647441174054243043, guid: eecaddbf744edcd4da366523704a44cf, type: 3}
   m_PrefabInstance: {fileID: 816951747}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &574818720 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6150453587134264652, guid: eecaddbf744edcd4da366523704a44cf, type: 3}
+  m_PrefabInstance: {fileID: 1732530632}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &584159713
 PrefabInstance:
@@ -4514,6 +4524,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6919837021182117514, guid: 3321d311e79c09b4a95a10d83248eb0b, type: 3}
   m_PrefabInstance: {fileID: 1328554153}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1356578914 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6150453587134264652, guid: eecaddbf744edcd4da366523704a44cf, type: 3}
+  m_PrefabInstance: {fileID: 3093767352584955642}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1385574396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5324,6 +5339,7 @@ MonoBehaviour:
   - rid: 641334536288338296
   - rid: 641334536288338820
   - rid: 641334554344554501
+  - rid: 641334554344555451
   m_OriginalGraph: {fileID: -5137129008385413913, guid: f79ebc43555ca054e9e9162155032b18, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -5362,6 +5378,18 @@ MonoBehaviour:
           m_Value1: 6145247716383928026
         Name: New Line Of Sight Detector
         m_Value: {fileID: 1634569462}
+    - rid: 641334554344555451
+      type: {class: 'BlackboardVariable`1[[System.Collections.Generic.List`1[[UnityEngine.GameObject, UnityEngine.CoreModule]], mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 10180708453930536273
+          m_Value1: 5361703407049840092
+        Name: PatrolPoints
+        m_Value:
+        - {fileID: 1356578914}
+        - {fileID: 103317780}
+        - {fileID: 1708868907}
+        - {fileID: 574818720}
 --- !u!114 &1634569462 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3177474708539373654, guid: 56ed3a9564f932e4aba6babf56657f5c, type: 3}
@@ -5570,6 +5598,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6919837021182117514, guid: 3321d311e79c09b4a95a10d83248eb0b, type: 3}
   m_PrefabInstance: {fileID: 1699063485}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1708868907 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6150453587134264652, guid: eecaddbf744edcd4da366523704a44cf, type: 3}
+  m_PrefabInstance: {fileID: 816951747}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1710064344
 PrefabInstance:
