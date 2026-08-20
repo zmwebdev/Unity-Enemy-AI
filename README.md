@@ -15,17 +15,17 @@ This project uses a **progressive learning** approach:
 #### **PHASE 0**: Scene Setup (Prerequisites) ⚪
 Set up the basic Unity scene with player, enemy, and NavMesh.
 
-👉 **🎬 START HERE FIRST**: [`00_SCENE_SETUP.md`](Assets/_Scripts/FSM/00_SCENE_SETUP.md) ⭐⭐⭐
+👉 **🎬 START HERE FIRST**: [`00_SCENE_SETUP.md`](Assets/_Scripts/SimpleBehaviors/00_SCENE_SETUP.md) ⭐⭐⭐
 
 #### **PHASE 1**: Individual Behaviors (Simple) 🟢
 Learn each behavior **separately** to understand what each one does.
 
-- [`SimpleIdleBehavior.cs`](Assets/_Scripts/FSM/SimpleIdleBehavior.cs)
-- [`SimplePatrolBehavior.cs`](Assets/_Scripts/FSM/SimplePatrolBehavior.cs)
-- [`SimpleChaseBehavior.cs`](Assets/_Scripts/FSM/SimpleChaseBehavior.cs)
-- [`SimpleAttackBehavior.cs`](Assets/_Scripts/FSM/SimpleAttackBehavior.cs)
+- [`SimpleIdleBehavior.cs`](Assets/_Scripts/SimpleBehaviors/SimpleIdleBehavior.cs)
+- [`SimplePatrolBehavior.cs`](Assets/_Scripts/SimpleBehaviors/SimplePatrolBehavior.cs)
+- [`SimpleChaseBehavior.cs`](Assets/_Scripts/SimpleBehaviors/SimpleChaseBehavior.cs)
+- [`SimpleAttackBehavior.cs`](Assets/_Scripts/SimpleBehaviors/SimpleAttackBehavior.cs)
 
-👉 **Then continue**: [`PROGRESSIVE_LEARNING_GUIDE.md`](Assets/_Scripts/FSM/PROGRESSIVE_LEARNING_GUIDE.md)
+👉 **Then continue**: [`PROGRESSIVE_LEARNING_GUIDE.md`](Assets/_Scripts/SimpleBehaviors/PROGRESSIVE_LEARNING_GUIDE.md)
 
 #### **PHASE 2**: Understanding Problems 🟡
 Discover why combining behaviors is problematic without organization.
