@@ -10,7 +10,6 @@ Sunny Valley Studio: https://www.youtube.com/@SunnyValleyStudio
 
 Finite State Machine:
 
-![Finite State Machine](Documentation/behavior-graph-2.png)
+![Finite State Machine](Documentation/behavio-graph-Finite_State_Machine.png)
 <img src="Documentation/behavior-graph-1.png" alt="OnStart Hasieratzea" width="35%" />
 <img src="Documentation/state-selection.png" alt="Enumeration" width="25%" /></td>
-
