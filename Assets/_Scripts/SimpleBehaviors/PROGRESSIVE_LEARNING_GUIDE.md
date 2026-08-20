@@ -1,15 +1,37 @@
 # 📚 Progressive Learning Guide - Ikasketa Progresiboa
 
+## ⚠️ GARRANTZITSUA - Hasi Hemen / IMPORTANT - Start Here
+
+**Lehenengo aldiz?** Scene setup-a behar duzu!
+
+**First time?** You need scene setup!
+
+👉 **HASI LEHENIK / START FIRST**: [`00_SCENE_SETUP.md`](00_SCENE_SETUP.md) ⭐⭐⭐
+
+Guide honek azaltzen du nola sortu:
+- ✅ Unity proiektua
+- ✅ Scene-a (zorua, player, enemy)
+- ✅ Tags eta Layers
+- ✅ NavMesh
+
+**Setup osoa izaten baduzula bakarrik jarraitu hemen behean!**
+
+**Only continue below if you already have complete setup!**
+
+---
+
 ## 🎯 Helburu Pedagogikoa / Pedagogical Goal
 
 Ikasleek **urratsez urrats** ikastea:
 
-1. **FASE 1**: Portaera bakoitza **BANAKA** → Zer egiten duen ulertu
-2. **FASE 2**: Portaerak **KONBINATZEKO** arazoak → Zergatik FSM behar den ulertu
-3. **FASE 3**: **FSM** inplementatu → Nola antolatu portaerak
+1. **FASE 0**: **Scene Setup** → Oinarriak prestatu ⭐
+2. **FASE 1**: Portaera bakoitza **BANAKA** → Zer egiten duen ulertu
+3. **FASE 2**: Portaerak **KONBINATZEKO** arazoak → Zergatik FSM behar den ulertu
+4. **FASE 3**: **FSM** inplementatu → Nola antolatu portaerak
 
 Students learn **step by step**:
 
+0. **PHASE 0**: **Scene Setup** → Prepare basics ⭐
 1. **PHASE 1**: Each behavior **ISOLATED** → Understand what it does
 2. **PHASE 2**: Problems **COMBINING** behaviors → Understand why FSM is needed
 3. **PHASE 3**: **FSM** implementation → How to organize behaviors
@@ -17,6 +39,11 @@ Students learn **step by step**:
 ---
 
 ## 📖 FASE 1: Portaera Bakanak / Individual Behaviors
+
+### ⚠️ Aurretiko Baldintza / Prerequisite:
+**Scene Setup osoa izatea** → [`00_SCENE_SETUP.md`](00_SCENE_SETUP.md) ✅
+
+**Complete Scene Setup** → [`00_SCENE_SETUP.md`](00_SCENE_SETUP.md) ✅
 
 ### Helburua / Goal:
 Ikasleek portaera bakoitza **independenteki** ulertzea, FSM-rik gabe.

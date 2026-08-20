@@ -12,6 +12,11 @@ This project uses a **progressive learning** approach:
 
 ### 📚 Three Learning Phases / Hiru Ikasketa Fase:
 
+#### **PHASE 0**: Scene Setup (Prerequisites) ⚪
+Set up the basic Unity scene with player, enemy, and NavMesh.
+
+👉 **🎬 START HERE FIRST**: [`00_SCENE_SETUP.md`](Assets/_Scripts/SimpleBehaviors/00_SCENE_SETUP.md) ⭐⭐⭐
+
 #### **PHASE 1**: Individual Behaviors (Simple) 🟢
 Learn each behavior **separately** to understand what each one does.
 
@@ -20,7 +25,7 @@ Learn each behavior **separately** to understand what each one does.
 - [`SimpleChaseBehavior.cs`](Assets/_Scripts/SimpleBehaviors/SimpleChaseBehavior.cs)
 - [`SimpleAttackBehavior.cs`](Assets/_Scripts/SimpleBehaviors/SimpleAttackBehavior.cs)
 
-👉 **Start here**: [`PROGRESSIVE_LEARNING_GUIDE.md`](Assets/_Scripts/SimpleBehaviors/PROGRESSIVE_LEARNING_GUIDE.md)
+👉 **Then continue**: [`PROGRESSIVE_LEARNING_GUIDE.md`](Assets/_Scripts/SimpleBehaviors/PROGRESSIVE_LEARNING_GUIDE.md)
 
 #### **PHASE 2**: Understanding Problems 🟡
 Discover why combining behaviors is problematic without organization.

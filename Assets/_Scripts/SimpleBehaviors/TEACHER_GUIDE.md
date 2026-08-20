@@ -123,7 +123,29 @@ Implement FSM with **pure code**, to organize all behaviors.
 
 ## 🗓️ Klase Planifikazioa / Class Planning
 
-### Iraupena: 6-8 klase / Duration: 6-8 classes
+### Iraupena: 7-9 klase / Duration: 7-9 classes
+
+#### **Klase 0: Scene Setup** (Oinarriak)
+
+**Helburuak / Objectives:**
+- Unity proiektua sortu
+- Scene oinarrizkoa prestatu
+- Tags, Layers, NavMesh konfiguratu
+
+**Jarduerak / Activities:**
+1. Jarraitu [`00_SCENE_SETUP.md`](00_SCENE_SETUP.md) ⭐
+2. Unity Hub eta proiektu berria
+3. Scene sortu: Ground, Player, Enemy
+4. Tags eta Layers konfiguratu
+5. NavMesh bake
+6. Test play
+
+**Etxerako lanak / Homework:**
+- Ziurtatu scene setup osoa funtzionatzen duela
+- Praktikatu player mugimendua (W/A/S/D)
+- Irakurri hurrengo klaserako materiala
+
+---
 
 #### **Klase 1-2: Idle + Patrol** (Fase 1)
 
