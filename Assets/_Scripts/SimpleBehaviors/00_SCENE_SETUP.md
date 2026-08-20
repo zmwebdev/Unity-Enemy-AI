@@ -114,51 +114,198 @@ Prepare **everything needed** to start the tutorials from scratch.
 
 ### Player Mugimendua Gehitu (Optional - Fase 3+)
 
-<details>
-<summary>Klikatu Script ikusteko / Click to see script</summary>
+#### A. Input System Package Instalatu / Install Input System Package
 
-Sortu script berria: `Assets/_Scripts/PlayerMovement.cs`
+1. **Package Manager** ireki:
+   - Menu: `Window → Package Manager`
+
+2. **Input System** bilatu eta instalatu:
+   - Goian: Dropdown → `Unity Registry`
+   - Bilatu: `Input System`
+   - Aukeratu `Input System` package
+   - Klikatu **Install** button
+   - ⏳ Itxaron instalatu arte
+
+3. **Unity restart** eskatuko du:
+   - Klikatu **Yes** (Unity berrabiaraziko da)
+   - Proiektua berriro kargatu
+
+4. **Input System ezarri Active** moduan:
+   - `Edit → Project Settings → Player`
+   - **Other Settings** sekzioan
+   - **Active Input Handling**: Aukeratu `Input System Package (New)` edo `Both`
+
+<details>
+<summary>📖 Klikatu Script eta Setup ikusteko / Click to see Script and Setup</summary>
+
+#### B. Input Actions Asset Sortu / Create Input Actions Asset
+
+1. **Assets/** karpetan: Eskuineko klik
+2. `Create → Input Actions`
+3. Izena: `PlayerInputActions`
+4. Bi klik asset-ean (editatzeko)
+
+5. **Action Maps** sortu:
+   - Default "Player" action map dagoeneko dago
+   - Klikatu `+` (Actions sekzioan)
+   - Izena: `Move`
+   - Action Type: `Value`
+   - Control Type: `Vector2`
+
+6. **Binding** gehitu Move action-ean:
+   - `Move` action selected
+   - Klikatu `+` → `Add 2D Vector Composite`
+   - Zabaldu composite:
+     - **Up**: W key (Keyboard → W)
+     - **Down**: S key (Keyboard → S)
+     - **Left**: A key (Keyboard → A)
+     - **Right**: D key (Keyboard → D)
+
+7. **Gorde**: Klikatu `Save Asset` (goian)
+
+8. **Generate C# Class**:
+   - Inspector-ean (PlayerInputActions selected)
+   - ✅ `Generate C# Class` checkbox
+   - Klikatu **Apply**
+   - C# script sortuko da automatikoki
+
+---
+
+#### C. PlayerMovement Script (New Input System)
+
+Sortu script berria: `Assets/_Scripts/SimpleBehaviors/SimplePlayerMovement.cs`
+
+**Edo erabili dagoeneko sortuta dagoena:**
+👉 [`SimplePlayerMovement.cs`](SimplePlayerMovement.cs) ✅ (Prest dago!)
+
+Or use the already created one:
+👉 [`SimplePlayerMovement.cs`](SimplePlayerMovement.cs) ✅ (Ready to use!)
+
+<details>
+<summary>📖 Klikatu kodea ikusteko (optional, dagoeneko sortuta) / Click to see code (optional, already created)</summary>
 
 ```csharp
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class PlayerMovement : MonoBehaviour
+[RequireComponent(typeof(Rigidbody))]
+public class SimplePlayerMovement : MonoBehaviour
 {
+    [Header("Movement Settings")]
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float rotationSpeed = 10f;
 
     private Rigidbody rb;
+    private Vector2 moveInput;
 
-    private void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
 
-    private void Update()
+    // Input System-ek automatikoki deitzen du
+    public void OnMove(InputValue value)
     {
-        // Input lortu
-        float horizontal = Input.GetAxis("Horizontal"); // A/D edo ←/→
-        float vertical = Input.GetAxis("Vertical");     // W/S edo ↑/↓
+        moveInput = value.Get<Vector2>();
+    }
 
-        // Mugimendua kalkulatu
-        Vector3 movement = new Vector3(horizontal, 0f, vertical).normalized;
-
-        if (movement.magnitude >= 0.1f)
+    private void FixedUpdate()
+    {
+        if (moveInput.magnitude >= 0.1f)
         {
-            // Mugitu
-            Vector3 moveDirection = movement * moveSpeed * Time.deltaTime;
-            rb.MovePosition(rb.position + moveDirection);
+            Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+            Vector3 newPosition = rb.position + movement * moveSpeed * Time.fixedDeltaTime;
+            rb.MovePosition(newPosition);
 
-            // Biratu mugimenduko noranzkoan
-            Quaternion targetRotation = Quaternion.LookRotation(movement);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+            if (movement != Vector3.zero)
+            {
+                Quaternion targetRotation = Quaternion.LookRotation(movement);
+                rb.rotation = Quaternion.Slerp(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
+            }
         }
     }
 }
 ```
 
-Gero Player GameObject-ean gehitu script hau.
 </details>
+
+---
+
+#### D. Player GameObject-ean Konfiguratu / Configure on Player GameObject
+
+1. **Player** GameObject selected
+2. **Inspector**: `Add Component` → Bilatu `Simple Player Movement`
+3. Script gehitu da
+4. Parametroak:
+   - Move Speed: `5`
+   - Rotation Speed: `10`
+
+**Emaitza / Result:**
+✅ Player W/A/S/D erabiliz mugitzen da (New Input System)!
+
+---
+
+#### E. Alternative Setup: Player Input Component (Recommended)
+
+**Aukera gomendatua ikasleentzat / Recommended option for students:**
+
+1. **Player** GameObject selected
+2. `Add Component` → `Player Input`
+3. **Inspector** (Player Input component):
+   - **Actions**: Arrastu `PlayerInputActions` asset hona
+   - **Default Map**: `Player`
+   - **Behavior**: `Invoke Unity Events`
+
+4. **Aldatu PlayerMovement.cs** (sinplifikatua):
+
+**Ez da beharrezkoa! Dagoeneko `SimplePlayerMovement.cs` prest dago!**
+
+Not necessary! `SimplePlayerMovement.cs` is already ready!
+
+👉 Erabili [`SimplePlayerMovement.cs`](SimplePlayerMovement.cs) (Sinplifikatua eta prest)
+
+**Aukera gomendatua ikasleentzat!**
+
+**This option is recommended for students!**
+
+</details>
+
+---
+
+#### 🎮 Test Input System / Test Input System
+
+1. Sakatu **Play** ▶️
+2. **Game View**-an
+3. Sakatu **W/A/S/D** (edo arrow keys)
+4. Player mugitzen da! ✅
+
+---
+
+#### ⚠️ Ohiko Arazoak / Common Issues
+
+**"PlayerInputActions does not exist"**
+
+**Soluzioa / Solution:**
+- PlayerInputActions asset selected → Inspector
+- ✅ `Generate C# Class` checkbox
+- Klikatu **Apply**
+- Itxaron script sortu arte
+- Unity-k berriro compile egingo du
+
+**"Input Actions not responding"**
+
+**Soluzioa / Solution:**
+1. PlayerInputActions asset ireki (bi klik)
+2. Egiaztatu bindings zuzenak direla (W/A/S/D)
+3. Klikatu **Save Asset**
+4. Player Input component → Actions field → Assign asset
+
+**"Old Input Manager conflicts"**
+
+**Soluzioa / Solution:**
+- `Edit → Project Settings → Player`
+- Active Input Handling → `Input System Package (New)`
+- (edo `Both` bi sistemak probatu nahi badituzu)
 
 **Emaitza / Result:**
 ✅ Player GameObject dugu (berdea, mugitzen daiteke)
