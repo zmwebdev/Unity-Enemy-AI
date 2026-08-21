@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,8 +14,8 @@ public class EnemyAI : MonoBehaviour
 
     [Header("Components")]
     public NavMeshAgent Agent { get; private set; }
-    public RangeDetector RangeDetector { get; private set; }
-    public LineOfSightDetector LineOfSightDetector { get; private set; }
+    [SerializeField] public RangeDetector_FSM_Tutorial RangeDetector;
+    [SerializeField] public LineOfSightDetector_FSM_Tutorial LineOfSightDetector;
     private Animator animator;
 
     [Header("Patrol Settings")]
@@ -53,8 +54,8 @@ public class EnemyAI : MonoBehaviour
     {
         // Get components
         Agent = GetComponent<NavMeshAgent>();
-        RangeDetector = GetComponent<RangeDetector>();
-        LineOfSightDetector = GetComponent<LineOfSightDetector>();
+        //RangeDetector = GetComponent<RangeDetector>();
+        //LineOfSightDetector = GetComponent<LineOfSightDetector>();
         animator = GetComponentInChildren<Animator>(); // Animator can be in child object
 
         // Initialize state machine
