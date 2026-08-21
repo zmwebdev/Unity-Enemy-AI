@@ -231,9 +231,35 @@ public class SimplePlayerMovement : MonoBehaviour
 
 ---
 
-#### D. Player GameObject-ean Konfiguratu / Configure on Player GameObject
+#### D. Player Input Component Gehitu / Add Player Input Component
+
+**⚠️ GARRANTZITSUA / IMPORTANT:** Pauso hau BEHARREZKOA da!
+
+**This step is REQUIRED!**
 
 1. **Player** GameObject selected
+2. **Inspector**: `Add Component`
+3. Bilatu: `Player Input`
+4. **Konfiguratu / Configure**:
+   ```
+   Player Input Component:
+   ├─ Actions: [Drag PlayerInputActions asset]
+   ├─ Default Map: Player
+   └─ Behavior: Invoke Unity Events
+   ```
+
+**Nola asignatu Actions / How to assign Actions:**
+- Project window-an → Bilatu `PlayerInputActions` asset (edo `InputSystem_Actions`)
+- **Drag** asset-a → Inspector → Player Input → **Actions** field-era
+
+**Emaitza / Result:**
+✅ Player Input component konfiguratuta!
+
+---
+
+#### E. SimplePlayerMovement Script Gehitu / Add SimplePlayerMovement Script
+
+1. **Player** GameObject selected (oraindik)
 2. **Inspector**: `Add Component` → Bilatu `Simple Player Movement`
 3. Script gehitu da
 4. Parametroak:
@@ -241,20 +267,7 @@ public class SimplePlayerMovement : MonoBehaviour
    - Rotation Speed: `10`
 
 **Emaitza / Result:**
-✅ Player W/A/S/D erabiliz mugitzen da (New Input System)!
-
----
-
-#### E. Alternative Setup: Player Input Component (Recommended)
-
-**Aukera gomendatua ikasleentzat / Recommended option for students:**
-
-1. **Player** GameObject selected
-2. `Add Component` → `Player Input`
-3. **Inspector** (Player Input component):
-   - **Actions**: Arrastu `PlayerInputActions` asset hona
-   - **Default Map**: `Player`
-   - **Behavior**: `Invoke Unity Events`
+✅ SimplePlayerMovement script konfiguratuta!
 
 4. **Aldatu PlayerMovement.cs** (sinplifikatua):
 
@@ -295,10 +308,13 @@ Not necessary! `SimplePlayerMovement.cs` is already ready!
 **"Input Actions not responding"**
 
 **Soluzioa / Solution:**
-1. PlayerInputActions asset ireki (bi klik)
-2. Egiaztatu bindings zuzenak direla (W/A/S/D)
-3. Klikatu **Save Asset**
-4. Player Input component → Actions field → Assign asset
+1. **Egiaztatu Player Input component daukala!** ← Ohikoena / Most common!
+   - Player GameObject → Inspector
+   - Player Input component ikusten da? Ez bada, gehitu!
+2. PlayerInputActions asset ireki (bi klik)
+3. Egiaztatu bindings zuzenak direla (W/A/S/D)
+4. Klikatu **Save Asset**
+5. Player Input component → Actions field → Assign asset
 
 **"Old Input Manager conflicts"**
 
@@ -430,8 +446,28 @@ Hierarchy
 ├── Main Camera
 ├── Directional Light
 ├── Ground (Plane edo Cube)
-├── Player (Capsule, berdea, Rigidbody)
+├── Player (Capsule, berdea, Rigidbody, Player Input, SimplePlayerMovement)
 └── Enemy (Capsule, gorria)
+```
+
+### Egiaztatu Player Components / Verify Player Components:
+
+**Player GameObject → Inspector:**
+
+```
+Player
+├─ Transform
+├─ Capsule Collider          ✅
+├─ Mesh Renderer              ✅
+├─ Rigidbody                  ✅
+│  ├─ Is Kinematic: ❌ (NO!)
+│  └─ Freeze Rotation: X✅ Y✅ Z✅
+├─ Player Input               ✅ ← BEHARREZKOA / REQUIRED!
+│  ├─ Actions: [PlayerInputActions assigned]
+│  └─ Default Map: Player
+└─ Simple Player Movement     ✅
+   ├─ Move Speed: 5
+   └─ Rotation Speed: 10
 ```
 
 ### Egiaztatu Layers / Verify Layers:
@@ -488,10 +524,15 @@ Egiaztatu dena prest dagoela / Verify everything is ready:
 - [ ] ✅ Scene berria sortuta eta gordeta
 - [ ] ✅ Ground (zorua) sortuta
 - [ ] ✅ Player sortuta (berdea, Player tag/layer)
+- [ ] ✅ Player → Rigidbody (Is Kinematic = ❌)
+- [ ] ✅ Player → **Player Input component** (Actions assigned) ⭐
+- [ ] ✅ Player → SimplePlayerMovement script
+- [ ] ✅ Input System package instalatuta
+- [ ] ✅ PlayerInputActions asset sortuta eta konfiguratuta
 - [ ] ✅ Enemy sortuta (gorria, Enemy tag/layer)
 - [ ] ✅ NavMesh bakatua
 - [ ] ✅ Kamera ondo posizionatuta
-- [ ] ✅ Play ▶️ funtzionatzen du
+- [ ] ✅ Play ▶️ → W/A/S/D funtzionatzen du ⭐
 - [ ] ✅ Scene template gorde (01_Idle_Practice)
 
 ---

@@ -80,6 +80,7 @@ public class SimplePlayerMovement : MonoBehaviour
             // Bihurtu 2D input (x, y) 3D mugimendu bektore batera (x, 0, z)
             // Input.x → World.x (left/right)
             // Input.y → World.z (forward/backward)
+            // NOTE: Y negated because Input System "up" is -Z in world space
             Vector3 movement = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
 
             // Kalkulatu posizio berria
